@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A0A1A">
+<title>🌊 Arcachon 2026</title>
+
+<style>
+:root {
+  --ocean: #0077B6;
+  --sky: #48CAE4;
+  --turquoise: #00B4D8;
+  --sun: #FFD60A;
+  --sunset: #FF6B35;
+  --rose: #FF006E;
+  --mint: #06D6A0;
+  --purple: #8338EC;
+  --white: #FFFDF7;
+  --dark: #0A0A1A;
+  --glass: rgba(255,255,255,0.10);
+  --glass-border: rgba(255,255,255,0.18);
+  --ft: 'Trebuchet MS', 'Arial Rounded MT Bold', Arial, sans-serif;
+  --fb: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --fm: 'Courier New', Courier, monospace;
+  --nav-h: 60px;
+  --bot-h: 64px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--fb);
+  background: var(--dark);
+  color: var(--white);
+  overflow-x: hidden;
+  padding-bottom: var(--bot-h);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── LOADER ── */
+#loader {
+  position: fixed; inset: 0; background: var(--dark);
+  z-index: 9999; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 20px;
+  transition: opacity 0.6s, visibility 0.6s;
+}
+#loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.lw { display: flex; gap: 7px; align-items: flex-end; }
+.lw span {
+  width: 10px; border-radius: 5px;
+  animation: wb 1s ease-in-out infinite;
+}
+.lw span:nth-child(1){background:var(--ocean);height:36px;animation-delay:0s}
+.lw span:nth-child(2){background:var(--turquoise);height:36px;animation-delay:.1s}
+.lw span:nth-child(3){background:var(--sun);height:36px;animation-delay:.2s}
+.lw span:nth-child(4){background:var(--sunset);height:36px;animation-delay:.3s}
+.lw span:nth-child(5){background:var(--rose);height:36px;animation-delay:.4s}
+.lw span:nth-child(6){background:var(--mint);height:36px;animation-delay:.5s}
+@keyframes wb { 0%,100%{height:8px;opacity:.5} 50%{height:44px;opacity:1} }
+.lt {
+  font-family: var(--ft); font-size: 1.1rem;
+  background: linear-gradient(90deg,var(--ocean),var(--sun),var(--rose));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-size: 200%; animation: shimmer 2s linear infinite;
+}
+@keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+.le { font-size: 2.5rem; animation: sb 1s ease-in-out infinite; }
+@keyframes sb { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+/* ── TOP NAV (logo only on mobile) ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-h);
+  background: rgba(10,10,26,0.95);
+  border-bottom: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 16px;
+}
+.nav-logo {
+  font-family: var(--ft); font-size: 1rem;
+  background: linear-gradient(90deg, var(--sky), var(--sun));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* ── BOTTOM TAB BAR ── */
+.tab-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--bot-h);
+  background: rgba(10,10,26,0.97);
+  border-top: 1px solid var(--glass-border);
+  display: flex; align-items: stretch;
+}
+.tab-btn {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px;
+  background: none; border: none; cursor: pointer;
+  color: rgba(255,255,255,0.4); font-family: var(--fb);
+  font-size: 0.6rem; font-weight: 800; letter-spacing: 0.3px;
+  padding: 6px 2px 8px; transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab-btn .ti { font-size: 1.35rem; line-height: 1; transition: transform 0.2s; }
+.tab-btn.active { color: var(--sky); }
+.tab-btn.active .ti { transform: scale(1.15); }
+
+/* ── PAGES ── */
+.page { display: none; min-height: calc(100vh - var(--nav-h) - var(--bot-h)); padding-top: var(--nav-h); animation: fi .35s ease; }
+.page.active { display: block; }
+@keyframes fi { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── HERO ── */
+.hero {
+  min-height: calc(100svh - var(--nav-h) - var(--bot-h));
+  position: relative; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 32px 16px 40px; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0,119,182,.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(255,107,53,.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 80%, rgba(255,0,110,.3) 0%, transparent 60%),
+    linear-gradient(180deg, #010B1A 0%, #012345 50%, #0A2A5A 100%);
+}
+.hero-stars {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 10% 15%, white, transparent),
+    radial-gradient(2px 2px at 30% 5%, white, transparent),
+    radial-gradient(1px 1px at 50% 25%, rgba(255,255,255,.7), transparent),
+    radial-gradient(2px 2px at 70% 10%, white, transparent),
+    radial-gradient(1px 1px at 85% 30%, rgba(255,255,255,.6), transparent),
+    radial-gradient(2px 2px at 90% 55%, white, transparent);
+}
+.wave-container { position: absolute; bottom: 0; left: 0; right: 0; height: 120px; overflow: hidden; }
+.wave {
+  position: absolute; bottom: 0; left: -60px;
+  width: calc(100% + 120px); height: 110px;
+  background: linear-gradient(180deg, transparent, rgba(0,119,182,.25));
+  border-radius: 50% 50% 0 0 / 20px 20px 0 0;
+  animation: wa 6s ease-in-out infinite;
+}
+.wave:nth-child(2){ background:linear-gradient(180deg,transparent,rgba(0,180,216,.15)); animation:wa 8s ease-in-out infinite reverse; animation-delay:-2s; }
+.wave:nth-child(3){ background:linear-gradient(180deg,transparent,rgba(72,202,228,.1)); animation:wa 10s ease-in-out infinite; animation-delay:-4s; }
+@keyframes wa { 0%,100%{transform:translateX(0) scaleY(1)} 50%{transform:translateX(20px) scaleY(1.08)} }
+
+.hero-badge {
+  position: relative; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  padding: 7px 16px; border-radius: 50px;
+  font-size: 0.78rem; font-weight: 800; margin-bottom: 20px;
+  animation: fl 3s ease-in-out infinite;
+}
+@keyframes fl { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.hero-content { position: relative; z-index: 2; width: 100%; }
+.hero-title {
+  font-family: var(--ft);
+  font-size: clamp(1.9rem, 8vw, 4rem); line-height: 1.1; margin-bottom: 14px;
+  background: linear-gradient(135deg, #fff 0%, var(--sky) 40%, var(--sun) 70%, var(--sunset) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+  color: rgba(255,255,255,.8); margin-bottom: 28px; font-weight: 700;
+}
+.cdown-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--sun); margin-bottom: 12px; }
+.cdown { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+.cb {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 14px; padding: 12px 14px; min-width: 72px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cb::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--ocean),var(--sky),var(--sun)); }
+.cn { font-family: var(--fm); font-size: 2rem; font-weight: 700; background: linear-gradient(180deg,white,var(--sky)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; line-height:1; }
+.cu { font-size: 0.62rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.45); margin-top: 3px; }
+.btn-p {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--ocean), var(--turquoise));
+  color: white; border: none; border-radius: 50px;
+  padding: 14px 28px; font-size: 0.95rem; font-weight: 800; font-family: var(--fb);
+  cursor: pointer; box-shadow: 0 8px 28px rgba(0,119,182,.4);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ── INFO SECTION ── */
+.info-section { padding: 40px 16px 50px; background: linear-gradient(180deg,#010B1A,#02183A); }
+.sec-title {
+  text-align: center; font-family: var(--ft);
+  font-size: clamp(1.5rem, 6vw, 2.5rem); margin-bottom: 28px;
+  background: linear-gradient(90deg, var(--sky), var(--sun));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.desc-block {
+  max-width: 700px; margin: 0 auto 32px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 20px; padding: 24px 20px;
+}
+.desc-block p { font-size: 0.95rem; line-height: 1.8; color: rgba(255,255,255,.85); margin-bottom: 12px; }
+.desc-block p:last-child { margin-bottom: 0; }
+.ep-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.ep-list li {
+  background: rgba(0,119,182,.2); border: 1px solid rgba(0,119,182,.4);
+  border-radius: 16px; padding: 5px 12px; font-size: 0.82rem; font-weight: 800;
+}
+.cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 700px; margin: 0 auto; }
+.info-card {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 18px; padding: 18px 14px;
+  position: relative; overflow: hidden;
+}
+.info-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--gc); }
+.info-card .ci { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+.info-card h3 { font-size: 0.95rem; font-weight: 900; margin-bottom: 6px; }
+.info-card p { color: rgba(255,255,255,.65); font-size: 0.8rem; line-height: 1.5; }
+
+/* ── TEAMS PAGE ── */
+.teams-page { padding: 16px 14px 24px; background: linear-gradient(180deg,#010B1A,#0A0520); }
+.teams-grid { display: flex; flex-direction: column; gap: 16px; max-width: 700px; margin: 0 auto; }
+.team-card {
+  border-radius: 22px; padding: 22px 18px;
+  position: relative; overflow: hidden;
+  border: 2px solid transparent;
+  transition: transform .3s;
+}
+.team-1 { background: linear-gradient(135deg,rgba(131,56,236,.18),rgba(255,107,53,.08)); border-color: rgba(131,56,236,.45); --tc:#8338EC; }
+.team-2 { background: linear-gradient(135deg,rgba(0,119,182,.18),rgba(0,180,216,.08)); border-color: rgba(0,180,216,.45); --tc:#00B4D8; }
+.team-3 { background: linear-gradient(135deg,rgba(255,0,110,.18),rgba(255,214,10,.08)); border-color: rgba(255,0,110,.45); --tc:#FF006E; }
+.team-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.team-emoji { font-size: 2.4rem; line-height: 1; }
+.team-title-block h2 { font-family: var(--ft); font-size: clamp(1.1rem,4vw,1.4rem); line-height: 1.15; color: white; margin-bottom: 5px; }
+.team-cat {
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 16px; background: rgba(255,255,255,.1); color: var(--tc);
+  display: inline-block;
+}
+.members-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.member-chip {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13);
+  border-radius: 16px; padding: 5px 11px; font-size: 0.8rem; font-weight: 800;
+}
+.member-chip.bday { border-color: var(--sun); color: var(--sun); }
+.member-chip.bday::after { content: ' 🎂'; }
+.score-disp { }
+.score-lbl { font-size: 0.68rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 6px; }
+.score-bar-track { height: 7px; background: rgba(255,255,255,.08); border-radius: 10px; overflow: hidden; margin-bottom: 6px; }
+.score-bar-fill { height: 100%; border-radius: 10px; width: 0%; transition: width 1.2s cubic-bezier(.34,1.56,.64,1); }
+.score-val { font-family: var(--fm); font-size: 1.3rem; font-weight: 700; color: var(--tc); }
+
+/* ── PROGRAMME ── */
+.prog-page { padding: 16px 14px 24px; background: linear-gradient(180deg,#010B1A,#001A20); }
+.weather-w {
+  max-width: 360px; margin: 0 auto 28px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 18px; padding: 16px 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.weather-w .wi { font-size: 2.4rem; }
+.weather-w .winfo h4 { font-size: 1rem; font-weight: 900; }
+.weather-w .winfo p { color: rgba(255,255,255,.55); font-size: 0.78rem; }
+.weather-w .wt { font-family: var(--fm); font-size: 1.8rem; font-weight: 700; color: var(--sun); margin-left: auto; }
+.day-sec { max-width: 700px; margin: 0 auto 36px; }
+.day-hdr { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.day-badge { font-family: var(--ft); font-size: 1rem; padding: 8px 18px; border-radius: 50px; background: linear-gradient(135deg,var(--ocean),var(--turquoise)); white-space: nowrap; }
+.day-line { flex: 1; height: 2px; background: linear-gradient(90deg,rgba(0,180,216,.4),transparent); }
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before { content:''; position:absolute; left:8px; top:0; bottom:0; width:2px; background:linear-gradient(180deg,var(--ocean),var(--rose),var(--sun)); }
+.tl-item {
+  position: relative; margin-bottom: 14px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 16px; padding: 16px 14px;
+}
+.tl-item::before { content:''; position:absolute; left:-24px; top:20px; width:12px; height:12px; border-radius:50%; background:var(--ocean); border:2px solid white; box-shadow:0 0 10px var(--ocean); }
+.tl-time { font-family: var(--fm); font-size: 0.72rem; color: var(--sky); margin-bottom: 4px; font-weight: 700; }
+.tl-title { font-size: 1rem; font-weight: 900; margin-bottom: 6px; }
+.tl-desc { font-size: 0.85rem; color: rgba(255,255,255,.7); line-height: 1.55; }
+.tl-badge { display: inline-block; padding: 3px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 800; background: linear-gradient(135deg,var(--ocean),var(--turquoise)); margin-top: 8px; }
+
+/* ── RÈGLES ── */
+.rules-page { padding: 16px 14px 24px; background: linear-gradient(180deg,#010B1A,#1A0A00); }
+.rules-grid { display: flex; flex-direction: column; gap: 14px; max-width: 700px; margin: 0 auto; }
+.rule-card { border-radius: 20px; padding: 20px 16px; border: 1px solid; }
+.rule-hdr { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.rule-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+.rule-card h3 { font-family: var(--ft); font-size: 1rem; }
+.rule-sub { font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+.rule-card p, .rule-card li { font-size: 0.88rem; color: rgba(255,255,255,.75); line-height: 1.65; }
+.rule-list { list-style: none; margin: 10px 0; }
+.rule-list li { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 0.85rem; color: rgba(255,255,255,.7); }
+.rule-list li:last-child { border-bottom: none; }
+.pts-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.pts-chip { padding: 5px 12px; border-radius: 16px; font-size: 0.76rem; font-weight: 800; }
+
+/* ── SCORES ── */
+.score-page { padding: 16px 14px 24px; background: linear-gradient(180deg,#010B1A,#0A1A00); }
+.scoreboard { max-width: 700px; margin: 0 auto; }
+.sb-hdr { text-align: center; margin-bottom: 28px; }
+.live-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,0,0,.18); border: 1px solid rgba(255,0,0,.35);
+  border-radius: 16px; padding: 5px 12px; font-size: 0.75rem; font-weight: 800; color: #FF5555; margin-bottom: 12px;
+}
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #FF5555; animation: pr 1s infinite; }
+@keyframes pr { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+/* Lock */
+.lock-overlay {
+  text-align: center; padding: 36px 20px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 22px; margin-bottom: 24px;
+}
+.lock-icon { font-size: 3rem; margin-bottom: 10px; display: block; }
+.lock-title { font-family: var(--ft); font-size: 1.2rem; margin-bottom: 5px; }
+.lock-sub { font-size: 0.85rem; color: rgba(255,255,255,.5); margin-bottom: 22px; }
+.lock-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.lock-input {
+  background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.2);
+  border-radius: 12px; padding: 12px 16px; color: white;
+  font-size: 1rem; font-family: var(--fm); outline: none;
+  width: 160px; text-align: center; letter-spacing: 4px;
+  -webkit-appearance: none; border-radius: 12px;
+}
+.lock-input.error { border-color: var(--rose); animation: shk .4s ease; }
+@keyframes shk { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+.lock-btn {
+  background: linear-gradient(135deg,var(--ocean),var(--turquoise)); border: none;
+  border-radius: 12px; padding: 12px 22px; color: white; font-size: 0.95rem;
+  font-weight: 800; font-family: var(--fb); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.lock-err { margin-top: 12px; font-size: 0.82rem; color: var(--rose); font-weight: 800; min-height: 18px; }
+.admin-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(6,214,160,.15); border: 1px solid rgba(6,214,160,.35);
+  border-radius: 16px; padding: 5px 12px; font-size: 0.78rem; font-weight: 800; color: var(--mint); margin-bottom: 18px;
+}
+.logout-btn {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.13);
+  color: rgba(255,255,255,.45); border-radius: 9px; padding: 6px 12px;
+  cursor: pointer; font-family: var(--fb); font-size: 0.76rem; font-weight: 700;
+  margin-left: 8px; -webkit-tap-highlight-color: transparent;
+}
+
+.stc {
+  border-radius: 20px; padding: 20px 16px; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 16px;
+  border: 2px solid transparent; flex-wrap: wrap;
+  transition: box-shadow .4s;
+}
+.stc.r1 { background: linear-gradient(135deg,rgba(255,214,10,.13),rgba(255,107,53,.08)); border-color: rgba(255,214,10,.45); box-shadow: 0 0 28px rgba(255,214,10,.15); }
+.stc.r2 { background: linear-gradient(135deg,rgba(192,192,192,.12),rgba(150,150,150,.07)); border-color: rgba(192,192,192,.35); }
+.stc.r3 { background: linear-gradient(135deg,rgba(184,115,51,.12),rgba(150,80,20,.07)); border-color: rgba(184,115,51,.35); }
+.ri { font-size: 1.8rem; min-width: 36px; text-align: center; }
+.ts-info { flex: 1; min-width: 160px; }
+.ts-name { font-family: var(--ft); font-size: 1rem; margin-bottom: 6px; }
+.ts-bar-track { height: 8px; background: rgba(255,255,255,.08); border-radius: 8px; overflow: hidden; }
+.ts-bar-fill { height: 100%; border-radius: 8px; transition: width 1s cubic-bezier(.34,1.56,.64,1); }
+.sc-ctrl { display: flex; align-items: center; gap: 8px; width: 100%; justify-content: center; margin-top: 12px; }
+.sc-btn {
+  width: 44px; height: 44px; border-radius: 12px; border: none;
+  font-size: 1rem; font-weight: 900; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--fb); transition: transform .15s;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.sc-btn:active { transform: scale(.9); }
+.sc-btn.minus { background: rgba(255,0,110,.18); border: 1px solid rgba(255,0,110,.35); color: var(--rose); }
+.sc-btn.plus  { background: rgba(6,214,160,.18); border: 1px solid rgba(6,214,160,.35); color: var(--mint); }
+.sc-num { font-family: var(--fm); font-size: 1.8rem; font-weight: 700; min-width: 60px; text-align: center; }
+
+.hist-box {
+  margin-top: 24px; background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 18px; padding: 18px 14px;
+}
+.hist-title { font-family: var(--ft); font-size: 1rem; margin-bottom: 12px; color: var(--sky); }
+.hist-list { list-style: none; max-height: 180px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.hist-list li { padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 0.82rem; color: rgba(255,255,255,.65); }
+.hist-list li:last-child { border-bottom: none; }
+.reset-btn {
+  background: rgba(255,0,0,.09); border: 1px solid rgba(255,0,0,.28);
+  color: #FF5555; border-radius: 10px; padding: 9px 18px;
+  cursor: pointer; font-family: var(--fb); font-weight: 800; font-size: 0.85rem;
+  margin-top: 14px; -webkit-tap-highlight-color: transparent;
+}
+
+/* ── FOOTER ── */
+footer { background: rgba(0,0,0,.4); border-top: 1px solid rgba(255,255,255,.07); padding: 28px 16px; text-align: center; }
+.ft-title { font-family: var(--ft); font-size: 1rem; background: linear-gradient(90deg,var(--sky),var(--sun)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom: 6px; }
+.ft-txt { font-size: 0.78rem; color: rgba(255,255,255,.35); }
+.ft-em { font-size: 1.3rem; margin-top: 10px; letter-spacing: 4px; }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(20px); transition: all .6s cubic-bezier(.34,1.56,.64,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── CONFETTI ── */
+.cf { position: fixed; top: -10px; z-index: 9998; pointer-events: none; border-radius: 2px; animation: cfall linear forwards; }
+@keyframes cfall { 0%{transform:translateY(-10px) rotate(0deg);opacity:1} 100%{transform:translateY(110vh) rotate(720deg);opacity:0} }
+
+/* ── SCORE FLASH ── */
+.sf { animation: sp .45s cubic-bezier(.34,1.56,.64,1); }
+@keyframes sp { 0%{transform:scale(1)} 50%{transform:scale(1.25)} 100%{transform:scale(1)} }
+
+/* ── EASTER EGG MSG ── */
+.ee-msg {
+  position: fixed; bottom: 74px; right: 14px;
+  background: var(--dark); border: 1px solid var(--sun);
+  border-radius: 14px; padding: 10px 14px;
+  font-size: 0.78rem; color: var(--sun); z-index: 999;
+  animation: fi .3s ease; display: none; max-width: 180px; text-align: center; font-weight: 700;
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="le">🌊</div>
+  <div class="lw"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="lt">Chargement du week-end...</div>
+</div>
+
+<div class="ee-msg" id="eeMsg"></div>
+
+<nav><div class="nav-logo">🌊 Arcachon 2026</div></nav>
+
+<!-- ════ PAGE 1 — ACCUEIL ════ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-stars"></div>
+    <div class="wave-container">
+      <div class="wave"></div><div class="wave"></div><div class="wave"></div>
+    </div>
+    <div class="hero-badge">🎂 29–31 mai 2026 · Arcachon · 24 participants</div>
+    <div class="hero-content">
+      <h1 class="hero-title">Week-end Anniversaire<br>au Bassin d'Arcachon</h1>
+      <p class="hero-sub">3 jours. 24 participants. 3 générations. 1 seule équipe gagnante.</p>
+      <div class="cdown-label">⏳ Le départ commence dans</div>
+      <div class="cdown">
+        <div class="cb"><div class="cn" id="c-d">--</div><div class="cu">Jours</div></div>
+        <div class="cb"><div class="cn" id="c-h">--</div><div class="cu">Heures</div></div>
+        <div class="cb"><div class="cn" id="c-m">--</div><div class="cu">Mins</div></div>
+        <div class="cb"><div class="cn" id="c-s">--</div><div class="cu">Secs</div></div>
+      </div>
+      <button class="btn-p" onclick="showPage('teams')"><span>🏅 Découvrir les équipes</span></button>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <h2 class="sec-title reveal">🏖️ Le week-end ultime</h2>
+    <div class="desc-block reveal">
+      <p>Ce week-end de <strong>3 jours</strong> au bord du Bassin d'Arcachon, 2 journées seront entièrement dédiées à une <strong>grande compétition familiale</strong>.</p>
+      <p>Dès le départ en voiture vendredi matin, <strong>le jeu commence</strong>.</p>
+      <p>24 participants répartis en <strong>3 équipes</strong> selon les générations s'affrontent dans :</p>
+      <ul class="ep-list">
+        <li>🎮 Jeux jardin</li><li>🧠 Quiz</li><li>🎭 Mimes</li>
+        <li>📱 Kahoot</li><li>🎵 Blind Test</li><li>⚡ Défis surprises</li>
+      </ul>
+      <p><strong>Une seule équipe remportera le trophée. 🏆</strong></p>
+    </div>
+    <div class="cards-grid">
+      <div class="info-card reveal" style="--gc:linear-gradient(90deg,#8338EC,#FF6B35)">
+        <span class="ci">🏡</span><h3>La Villa</h3>
+        <p>Un havre de paix avec piscine, jardin. Le QG parfait pour les soirées de folie.</p>
+      </div>
+      <div class="info-card reveal" style="--gc:linear-gradient(90deg,#0077B6,#00B4D8)">
+        <span class="ci">🌊</span><h3>L'Océan</h3>
+        <p>La dune du Pilat, le bassin, les huîtres et les couchers de soleil.</p>
+      </div>
+      <div class="info-card reveal" style="--gc:linear-gradient(90deg,#FF006E,#FFD60A)">
+        <span class="ci">🏆</span><h3>La Compétition</h3>
+        <p>6 épreuves épiques, des points à chaque instant. Que le meilleur clan l'emporte !</p>
+      </div>
+      <div class="info-card reveal" style="--gc:linear-gradient(90deg,#06D6A0,#48CAE4)">
+        <span class="ci">🎂</span><h3>Les Anniversaires</h3>
+        <p>Gregory, Clara et Noah soufflent leurs bougies ce week-end !</p>
+      </div>
+      <div class="info-card reveal" style="--gc:linear-gradient(90deg,#FFD60A,#FF6B35)">
+        <span class="ci">🔥</span><h3>Barbecue & Fête</h3>
+        <p>Dîner anniversaire, blind test, apéro finale Ligue des Champions.</p>
+      </div>
+      <div class="info-card reveal" style="--gc:linear-gradient(90deg,#FF006E,#8338EC)">
+        <span class="ci">👨‍👩‍👧‍👦</span><h3>3 Générations</h3>
+        <p>Des 50+ aux 0–19 ans — tout le monde joue, tout le monde peut gagner !</p>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="ft-title">🌊 Week-end Anniversaire Arcachon 2026</div>
+    <div class="ft-txt">29 · 30 · 31 Mai 2026 — Villa sur le Bassin</div>
+    <div class="ft-em">🏖️ 🎂 🏆 🎵 🌊</div>
+  </footer>
+</div>
+
+<!-- ════ PAGE 2 — ÉQUIPES ════ -->
+<div class="page" id="page-teams">
+  <div class="teams-page">
+    <h1 class="sec-title reveal">👥 Les 3 Équipes</h1>
+    <p style="text-align:center;color:rgba(255,255,255,.6);margin-bottom:24px;font-size:.9rem;font-weight:700;" class="reveal">24 guerriers · 3 clans · 1 trophée</p>
+    <div class="teams-grid">
+
+      <div class="team-card team-1 reveal">
+        <div class="team-header">
+          <div class="team-emoji">👑</div>
+          <div class="team-title-block">
+            <h2>50 Nuances de Genoux</h2>
+            <span class="team-cat">50 ans et +</span>
+          </div>
+        </div>
+        <div class="members-grid">
+          <span class="member-chip bday">Gregory</span>
+          <span class="member-chip">Yakup</span>
+          <span class="member-chip">Alain</span>
+          <span class="member-chip">Maryvonne</span>
+          <span class="member-chip">Isabelle</span>
+          <span class="member-chip">Mathieu</span>
+          <span class="member-chip">David</span>
+          <span class="member-chip">François</span>
+        </div>
+        <div class="score-disp">
+          <div class="score-lbl">Score actuel</div>
+          <div class="score-bar-track"><div class="score-bar-fill t1bar" style="background:linear-gradient(90deg,#8338EC,#FF6B35)"></div></div>
+          <div class="score-val" style="color:#8338EC;text-shadow:0 0 16px #8338EC" id="t1disp">0 pts</div>
+        </div>
+      </div>
+
+      <div class="team-card team-2 reveal">
+        <div class="team-header">
+          <div class="team-emoji">💼</div>
+          <div class="team-title-block">
+            <h2>Les Seigneurs des Impôts</h2>
+            <span class="team-cat">20 à 49 ans</span>
+          </div>
+        </div>
+        <div class="members-grid">
+          <span class="member-chip">Virginie</span>
+          <span class="member-chip">Ophélie</span>
+          <span class="member-chip">Guillaume</span>
+          <span class="member-chip">Thomas</span>
+          <span class="member-chip">Eugénie</span>
+          <span class="member-chip bday">Clara</span>
+          <span class="member-chip">Clément</span>
+          <span class="member-chip">Amélie</span>
+        </div>
+        <div class="score-disp">
+          <div class="score-lbl">Score actuel</div>
+          <div class="score-bar-track"><div class="score-bar-fill t2bar" style="background:linear-gradient(90deg,#0077B6,#00B4D8)"></div></div>
+          <div class="score-val" style="color:#00B4D8;text-shadow:0 0 16px #00B4D8" id="t2disp">0 pts</div>
+        </div>
+      </div>
+
+      <div class="team-card team-3 reveal">
+        <div class="team-header">
+          <div class="team-emoji">🔥</div>
+          <div class="team-title-block">
+            <h2>Génération Brainrot</h2>
+            <span class="team-cat">0 à 19 ans</span>
+          </div>
+        </div>
+        <div class="members-grid">
+          <span class="member-chip">Jale</span>
+          <span class="member-chip">Nail</span>
+          <span class="member-chip">Rose</span>
+          <span class="member-chip">Rafael</span>
+          <span class="member-chip">Mahé</span>
+          <span class="member-chip bday">Noah</span>
+          <span class="member-chip">Ema</span>
+          <span class="member-chip">Enzo</span>
+        </div>
+        <div class="score-disp">
+          <div class="score-lbl">Score actuel</div>
+          <div class="score-bar-track"><div class="score-bar-fill t3bar" style="background:linear-gradient(90deg,#FF006E,#FFD60A)"></div></div>
+          <div class="score-val" style="color:#FF006E;text-shadow:0 0 16px #FF006E" id="t3disp">0 pts</div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:20px;color:rgba(255,255,255,.4);font-size:.8rem;" class="reveal">🎂 = fête son anniversaire ce week-end</div>
+  </div>
+  <footer>
+    <div class="ft-title">🌊 Arcachon 2026</div>
+    <div class="ft-txt">Que le meilleur clan l'emporte !</div>
+    <div class="ft-em">👑 💼 🔥</div>
+  </footer>
+</div>
+
+<!-- ════ PAGE 3 — PROGRAMME ════ -->
+<div class="page" id="page-programme">
+  <div class="prog-page">
+    <h1 class="sec-title reveal">📅 Programme</h1>
+    <div class="weather-w reveal">
+      <div class="wi">☀️</div>
+      <div class="winfo"><h4>Arcachon, France</h4><p>Ensoleillé — Parfait pour jouer !</p></div>
+      <div class="wt">27°C</div>
+    </div>
+
+    <!-- VENDREDI -->
+    <div class="day-sec reveal">
+      <div class="day-hdr">
+        <div class="day-badge">📅 Vendredi 29 Mai</div>
+        <div class="day-line"></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">05:00</div>
+          <div class="tl-title">🚗 Départ !</div>
+          <div class="tl-desc">Tout le monde reçoit la feuille Route Bingo. Le jeu commence dès que la voiture roule.</div>
+          <span class="tl-badge">⚡ LE JEU COMMENCE</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">05:00 → 12:00</div>
+          <div class="tl-title">📸 Épreuve 1 : Route Bingo</div>
+          <div class="tl-desc">Photographiez les cibles sur la route, envoyez dans le groupe WhatsApp. 1 point par photo validée.</div>
+          <span class="tl-badge">🏅 ÉPREUVE 1</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">~13:00</div>
+          <div class="tl-title">🏡 Arrivée à la villa</div>
+          <div class="tl-desc">Installation, déjeuner, premiers scores annoncés.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">Soirée</div>
+          <div class="tl-title">✏️ Épreuve 2 : Mimes</div>
+          <div class="tl-desc">60 secondes par équipe pour faire deviner un maximum de mots.</div>
+          <span class="tl-badge">🏅 ÉPREUVE 2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAMEDI -->
+    <div class="day-sec reveal">
+      <div class="day-hdr">
+        <div class="day-badge" style="background:linear-gradient(135deg,var(--sunset),var(--rose))">📅 Samedi 30 Mai</div>
+        <div class="day-line" style="background:linear-gradient(90deg,rgba(255,107,53,.4),transparent)"></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">Matin</div>
+          <div class="tl-title">🏔️ Épreuve 3 : Quiz Dune du Pilat</div>
+          <div class="tl-desc">Questions au pied de la dune. Bonus pour la première équipe atteignant le sommet !</div>
+          <span class="tl-badge">🏅 ÉPREUVE 3</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">Après-midi</div>
+          <div class="tl-title">🏅 Épreuve 4 : Tournoi Jardin</div>
+          <div class="tl-desc">Puissance 4 · Pétanque · Mini Golf · Tennis de table. Les équipes s'affrontent en 2v2.</div>
+          <span class="tl-badge">🏅 ÉPREUVE 4</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">~18:00</div>
+          <div class="tl-title">⚽ Pause sacrée</div>
+          <div class="tl-desc">Finale Ligue des Champions + apéro bien mérité.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">Soirée</div>
+          <div class="tl-title">🎂 Fête + Épreuve 5 : Blind Test</div>
+          <div class="tl-desc">Dîner anniversaire, puis 30 extraits musicaux — des années 70 à aujourd'hui !</div>
+          <span class="tl-badge">🏅 ÉPREUVE 5</span>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">Tard...</div>
+          <div class="tl-title">📱 Épreuve 6 : Kahoot Surprise</div>
+          <div class="tl-desc">30 questions sur les anniversaires. Scores individuels additionnés par équipe.</div>
+          <span class="tl-badge">🏅 ÉPREUVE 6 — FINALE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIMANCHE -->
+    <div class="day-sec reveal">
+      <div class="day-hdr">
+        <div class="day-badge" style="background:linear-gradient(135deg,var(--mint),var(--sky))">📅 Dimanche 31 Mai</div>
+        <div class="day-line" style="background:linear-gradient(90deg,rgba(6,214,160,.4),transparent)"></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">Toute la journée</div>
+          <div class="tl-title">🌅 Brunch, Détente & Piscine</div>
+          <div class="tl-desc">La compétition est terminée. On profite du soleil, de la piscine et on rentre avec des souvenirs plein la tête.</div>
+          <span class="tl-badge" style="background:linear-gradient(135deg,var(--mint),var(--sky))">🏆 REMISE DU TROPHÉE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="ft-title">🌊 Arcachon 2026</div>
+    <div class="ft-txt">3 jours d'aventures et de compétition</div>
+    <div class="ft-em">🚗 🏔️ 🎂 🏆 🌅</div>
+  </footer>
+</div>
+
+<!-- ════ PAGE 4 — RÈGLES ════ -->
+<div class="page" id="page-rules">
+  <div class="rules-page">
+    <h1 class="sec-title reveal">📋 Livret des Épreuves</h1>
+    <p style="text-align:center;color:rgba(255,255,255,.55);margin-bottom:24px;font-size:.85rem;font-weight:700;" class="reveal">L'ignorance des règles ne dispense pas de la défaite.</p>
+    <div class="rules-grid">
+
+      <div class="rule-card reveal" style="background:linear-gradient(135deg,rgba(0,119,182,.18),rgba(0,180,216,.08));border-color:rgba(0,180,216,.4)">
+        <div class="rule-hdr">
+          <div class="rule-icon" style="background:rgba(0,180,216,.18)">📸</div>
+          <div><h3>Route Bingo</h3><div class="rule-sub" style="color:var(--sky)">Vendredi 5h · En voiture</div></div>
+        </div>
+        <p>Même liste pour tout le monde. Le premier à envoyer la photo dans le groupe WhatsApp marque le point pour son équipe.</p>
+        <div class="pts-chips">
+          <span class="pts-chip" style="background:rgba(0,180,216,.18);border:1px solid rgba(0,180,216,.35);color:var(--sky)">📸 1 pt / photo</span>
+          <span class="pts-chip" style="background:rgba(6,214,160,.18);border:1px solid rgba(6,214,160,.35);color:var(--mint)">⚡ Premier = validé</span>
+        </div>
+      </div>
+
+      <div class="rule-card reveal" style="background:linear-gradient(135deg,rgba(131,56,236,.18),rgba(255,107,53,.08));border-color:rgba(131,56,236,.4)">
+        <div class="rule-hdr">
+          <div class="rule-icon" style="background:rgba(131,56,236,.18)">✏️</div>
+          <div><h3>Mimes</h3><div class="rule-sub" style="color:#8338EC">Soirée vendredi</div></div>
+        </div>
+        <p>60 secondes par équipe pour faire deviner un maximum de mots. Aucune parole autorisée !</p>
+        <div class="pts-chips">
+          <span class="pts-chip" style="background:rgba(131,56,236,.18);border:1px solid rgba(131,56,236,.35);color:#8338EC">🎭 2 pts / mot</span>
+          <span class="pts-chip" style="background:rgba(255,107,53,.18);border:1px solid rgba(255,107,53,.35);color:var(--sunset)">⏱️ 60 secondes</span>
+        </div>
+      </div>
+
+      <div class="rule-card reveal" style="background:linear-gradient(135deg,rgba(255,214,10,.13),rgba(255,107,53,.08));border-color:rgba(255,214,10,.4)">
+        <div class="rule-hdr">
+          <div class="rule-icon" style="background:rgba(255,214,10,.18)">🏔️</div>
+          <div><h3>Quiz Dune du Pilat</h3><div class="rule-sub" style="color:var(--sun)">Samedi matin</div></div>
+        </div>
+        <p>Quiz au pied de la dune avant la montée. Première bonne réponse = points.</p>
+        <ul class="rule-list">
+          <li>🧠 Questions au pied de la dune</li>
+          <li>⚡ Première réponse correcte = points</li>
+          <li>🏔️ Bonus : 1ère équipe au sommet</li>
+        </ul>
+      </div>
+
+      <div class="rule-card reveal" style="background:linear-gradient(135deg,rgba(6,214,160,.13),rgba(0,180,216,.08));border-color:rgba(6,214,160,.4)">
+        <div class="rule-hdr">
+          <div class="rule-icon" style="background:rgba(6,214,160,.18)">🏅</div>
+          <div><h3>Tournoi Jardin</h3><div class="rule-sub" style="color:var(--mint)">Samedi après-midi</div></div>
+        </div>
+        <p>4 activités en 2v2 — les équipes tournent pour s'affronter toutes :</p>
+        <ul class="rule-list">
+          <li>🔴 Puissance 4</li>
+          <li>🎯 Pétanque</li>
+          <li>⛳ Mini Golf</li>
+          <li>🏓 Tennis de table</li>
+        </ul>
+      </div>
+
+      <div class="rule-card reveal" style="background:linear-gradient(135deg,rgba(255,0,110,.13),rgba(131,56,236,.08));border-color:rgba(255,0,110,.4)">
+        <div class="rule-hdr">
+          <div class="rule-icon" style="background:rgba(255,0,110,.18)">🎵</div>
+          <div><h3>Blind Test</h3><div class="rule-sub" style="color:var(--rose)">Soirée samedi</div></div>
+        </div>
+        <p>30 extraits sur 3 générations :</p>
+        <ul class="rule-list">
+          <li>📻 70–80 → avantage Équipe 1</li>
+          <li>💽 90–2000 → avantage Équipe 2</li>
+          <li>📱 2010–2020 → avantage Équipe 3</li>
+        </ul>
+        <div class="pts-chips">
+          <span class="pts-chip" style="background:rgba(255,214,10,.18);border:1px solid rgba(255,214,10,.35);color:var(--sun)">🎵+🎤 Titre + artiste = 5 pts</span>
+          <span class="pts-chip" style="background:rgba(255,107,53,.18);border:1px solid rgba(255,107,53,.35);color:var(--sunset)">🎵 Titre seul = 2 pts</span>
+        </div>
+      </div>
+
+      <div class="rule-card reveal" style="background:linear-gradient(135deg,rgba(0,180,216,.13),rgba(6,214,160,.08));border-color:rgba(0,180,216,.4)">
+        <div class="rule-hdr">
+          <div class="rule-icon" style="background:rgba(0,180,216,.18)">📱</div>
+          <div><h3>Kahoot Surprise</h3><div class="rule-sub" style="color:var(--turquoise)">Tard le soir samedi</div></div>
+        </div>
+        <p>Individuel sur téléphone. Gregory, Clara et Noah ne jouent pas 🎂</p>
+        <p style="margin-top:8px">30 questions anniversaires. Scores additionnés par équipe.</p>
+        <ul class="rule-list">
+          <li>🥇 1ère équipe → 15 pts bonus</li>
+          <li>🥈 2ème équipe → 10 pts bonus</li>
+          <li>🥉 3ème équipe → 5 pts bonus</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+  <footer>
+    <div class="ft-title">📋 Règlement Officiel Arcachon 2026</div>
+    <div class="ft-txt">Tout litige tranché par Gregory</div>
+    <div class="ft-em">⚖️ 🏆 🎯</div>
+  </footer>
+</div>
+
+<!-- ════ PAGE 5 — SCORES ════ -->
+<div class="page" id="page-scores">
+  <div class="score-page">
+    <div class="scoreboard">
+      <div class="sb-hdr reveal">
+        <div class="live-badge"><div class="live-dot"></div>SCORES EN DIRECT</div>
+        <h1 class="sec-title" style="margin-bottom:6px">🏆 Classement Live</h1>
+        <p style="color:rgba(255,255,255,.45);font-size:.8rem">Sauvegarde automatique</p>
+      </div>
+
+      <div id="lockOverlay" class="lock-overlay reveal">
+        <span class="lock-icon">🔐</span>
+        <div class="lock-title">Zone Administrateur</div>
+        <div class="lock-sub">Entrez le mot de passe pour modifier les scores</div>
+        <div class="lock-row">
+          <input class="lock-input" type="password" id="pwdInput" placeholder="••••••" maxlength="20"
+            onkeydown="if(event.key==='Enter')checkPassword()">
+          <button class="lock-btn" onclick="checkPassword()">🔓 Entrer</button>
+        </div>
+        <div class="lock-err" id="lockError"></div>
+      </div>
+
+      <div id="adminBar" style="display:none;text-align:center;margin-bottom:20px;">
+        <span class="admin-badge">✅ Mode admin activé</span>
+        <button class="logout-btn" onclick="logout()">🔒 Verrouiller</button>
+      </div>
+
+      <div id="sbCards" class="reveal"></div>
+
+      <div class="hist-box reveal">
+        <div class="hist-title">📜 Historique</div>
+        <ul class="hist-list" id="histList">
+          <li style="color:rgba(255,255,255,.35);font-style:italic">Aucun point enregistré...</li>
+        </ul>
+        <button class="reset-btn" id="resetBtn" style="display:none" onclick="resetScores()">🔄 Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="ft-title">🏆 Scoreboard Live — Arcachon 2026</div>
+    <div class="ft-txt">Que le meilleur gagne !</div>
+    <div class="ft-em">🥇 🥈 🥉</div>
+  </footer>
+</div>
+
+<!-- ════ BOTTOM TAB BAR ════ -->
+<nav class="tab-bar">
+  <button class="tab-btn active" id="tab-home" onclick="showPage('home')">
+    <span class="ti">🏠</span>Accueil
+  </button>
+  <button class="tab-btn" id="tab-teams" onclick="showPage('teams')">
+    <span class="ti">👥</span>Équipes
+  </button>
+  <button class="tab-btn" id="tab-programme" onclick="showPage('programme')">
+    <span class="ti">📅</span>Programme
+  </button>
+  <button class="tab-btn" id="tab-rules" onclick="showPage('rules')">
+    <span class="ti">📋</span>Règles
+  </button>
+  <button class="tab-btn" id="tab-scores" onclick="showPage('scores')">
+    <span class="ti">🏆</span>Scores
+  </button>
+</nav>
+
+<script>
+/* ── LOADER ── */
+function hideLoader() {
+  document.getElementById('loader').classList.add('hidden');
+  initReveal();
+  updateTeamDisplays();
+  updateScoreboard();
+}
+// Hide immediately on DOMContentLoaded — no waiting for external resources
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => setTimeout(hideLoader, 800));
+} else {
+  setTimeout(hideLoader, 800);
+}
+
+/* ── NAVIGATION ── */
+const PAGES = ['home','teams','programme','rules','scores'];
+function showPage(id) {
+  PAGES.forEach(p => {
+    document.getElementById('page-'+p).classList.remove('active');
+    document.getElementById('tab-'+p).classList.remove('active');
+  });
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+  window.scrollTo(0, 0);
+  setTimeout(initReveal, 80);
+  if(id==='scores') updateScoreboard();
+  if(id==='teams') setTimeout(animTeamBars, 300);
+}
+
+/* ── COUNTDOWN ── */
+function updateCD() {
+  const target = new Date('2026-05-29T05:00:00');
+  const diff = target - new Date();
+  if(diff <= 0) {
+    ['c-d','c-h','c-m','c-s'].forEach(id => document.getElementById(id).textContent='00');
+    return;
+  }
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const s = Math.floor((diff%60000)/1000);
+  document.getElementById('c-d').textContent = String(d).padStart(2,'0');
+  document.getElementById('c-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('c-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('c-s').textContent = String(s).padStart(2,'0');
+}
+updateCD(); setInterval(updateCD, 1000);
+
+/* ── REVEAL ── */
+function initReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e,i) => { if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'), i*70); });
+  }, {threshold:0.08});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => obs.observe(el));
+}
+initReveal();
+
+/* ── PASSWORD ── */
+const ADMIN_PWD = 'caca1';
+let isAdmin = false;
+function checkPassword() {
+  const input = document.getElementById('pwdInput');
+  const err = document.getElementById('lockError');
+  if(input.value === ADMIN_PWD) {
+    isAdmin = true; input.value = ''; err.textContent = '';
+    document.getElementById('lockOverlay').style.display = 'none';
+    document.getElementById('adminBar').style.display = 'block';
+    document.getElementById('resetBtn').style.display = 'inline-block';
+    updateScoreboard();
+  } else {
+    err.textContent = '❌ Mot de passe incorrect !';
+    input.classList.add('error'); input.value = '';
+    setTimeout(() => input.classList.remove('error'), 500);
+  }
+}
+function logout() {
+  isAdmin = false;
+  document.getElementById('lockOverlay').style.display = 'block';
+  document.getElementById('adminBar').style.display = 'none';
+  document.getElementById('resetBtn').style.display = 'none';
+  updateScoreboard();
+}
+
+/* ── TEAMS DATA ── */
+const TEAMS = [
+  {id:0, name:'50 Nuances de Genoux', emoji:'👑', color:'#8338EC', bar:'linear-gradient(90deg,#8338EC,#FF6B35)'},
+  {id:1, name:'Les Seigneurs des Imp\u00f4ts', emoji:'💼', color:'#00B4D8', bar:'linear-gradient(90deg,#0077B6,#00B4D8)'},
+  {id:2, name:'G\u00e9n\u00e9ration Brainrot', emoji:'🔥', color:'#FF006E', bar:'linear-gradient(90deg,#FF006E,#FFD60A)'},
+];
+
+/* ── SCORES ── */
+function getScores() { try{return JSON.parse(localStorage.getItem('arc26-s')||'[0,0,0]');}catch{return[0,0,0];} }
+function getHistory() { try{return JSON.parse(localStorage.getItem('arc26-h')||'[]');}catch{return[];} }
+function saveScores(s) { localStorage.setItem('arc26-s',JSON.stringify(s)); }
+function saveHistory(h) { localStorage.setItem('arc26-h',JSON.stringify(h.slice(-25))); }
+
+let prevLeader = -1;
+
+function updateTeamDisplays() {
+  const scores = getScores();
+  const max = Math.max(...scores, 1);
+  TEAMS.forEach((t,i) => {
+    const el = document.getElementById('t'+(i+1)+'disp');
+    if(el) el.textContent = scores[i]+' pts';
+  });
+}
+
+function animTeamBars() {
+  const scores = getScores();
+  const max = Math.max(...scores, 1);
+  TEAMS.forEach((t,i) => {
+    document.querySelectorAll('.t'+(i+1)+'bar').forEach(b => b.style.width=(scores[i]/max*100)+'%');
+  });
+  updateTeamDisplays();
+}
+
+function updateScoreboard() {
+  const scores = getScores();
+  const history = getHistory();
+  const sorted = TEAMS.map((t,i)=>({...t,score:scores[i],idx:i})).sort((a,b)=>b.score-a.score);
+  const rankEmoji = ['🥇','🥈','🥉'];
+  const rankCls = ['r1','r2','r3'];
+
+  updateTeamDisplays();
+
+  const newLeader = sorted[0].idx;
+  if(prevLeader!==-1 && newLeader!==prevLeader) launchConfetti();
+  prevLeader = newLeader;
+
+  const container = document.getElementById('sbCards');
+  if(!container) return;
+  container.innerHTML = '';
+  const max = Math.max(...scores, 1);
+
+  sorted.forEach((team,rank) => {
+    const pct = (team.score/max*100).toFixed(1);
+    const card = document.createElement('div');
+    card.className = 'stc '+rankCls[rank];
+    card.innerHTML = `
+      <div class="ri">${rankEmoji[rank]}</div>
+      <div class="ts-info">
+        <div class="ts-name">${team.emoji} ${team.name}</div>
+        <div class="ts-bar-track">
+          <div class="ts-bar-fill" style="width:${pct}%;background:${team.bar};box-shadow:0 0 8px ${team.color}"></div>
+        </div>
+      </div>
+      ${isAdmin ? `
+      <div class="sc-ctrl">
+        <button class="sc-btn minus" onclick="chgScore(${team.idx},-5)">−5</button>
+        <button class="sc-btn minus" onclick="chgScore(${team.idx},-1)">−1</button>
+        <div class="sc-num" id="scn-${team.idx}" style="color:${team.color};text-shadow:0 0 16px ${team.color}">${team.score}</div>
+        <button class="sc-btn plus" onclick="chgScore(${team.idx},1)">+1</button>
+        <button class="sc-btn plus" onclick="chgScore(${team.idx},5)">+5</button>
+      </div>` : `
+      <div class="sc-num" style="color:${team.color};text-shadow:0 0 16px ${team.color};font-family:var(--fm);font-size:1.8rem;font-weight:700;min-width:60px;text-align:center;width:100%;text-align:center;margin-top:8px">${team.score}</div>
+      `}
+    `;
+    container.appendChild(card);
+  });
+
+  const histList = document.getElementById('histList');
+  if(histList) {
+    if(history.length===0) {
+      histList.innerHTML = '<li style="color:rgba(255,255,255,.35);font-style:italic">Aucun point enregistr\u00e9...</li>';
+    } else {
+      histList.innerHTML = history.slice().reverse().map(h=>
+        `<li>${h.emoji} <strong style="color:${h.color}">${h.team}</strong> ${h.delta>0?'+'+h.delta:h.delta} pts → <strong>${h.total} pts</strong></li>`
+      ).join('');
+    }
+  }
+}
+
+function chgScore(idx, delta) {
+  if(!isAdmin) return;
+  const scores = getScores();
+  scores[idx] = Math.max(0, scores[idx]+delta);
+  saveScores(scores);
+  const history = getHistory();
+  const t = TEAMS[idx];
+  history.push({team:t.name,emoji:t.emoji,color:t.color,delta,total:scores[idx]});
+  saveHistory(history);
+  const numEl = document.getElementById('scn-'+idx);
+  if(numEl){numEl.classList.remove('sf');void numEl.offsetWidth;numEl.classList.add('sf');}
+  updateScoreboard();
+}
+
+function resetScores() {
+  if(!isAdmin) return;
+  if(confirm('R\u00e9initialiser tous les scores ?')) {
+    localStorage.removeItem('arc26-s'); localStorage.removeItem('arc26-h');
+    prevLeader=-1; updateScoreboard();
+  }
+}
+
+/* ── CONFETTI ── */
+function launchConfetti() {
+  const colors = ['#FFD60A','#FF006E','#0077B6','#06D6A0','#8338EC','#FF6B35'];
+  for(let i=0;i<50;i++){
+    const c=document.createElement('div');
+    c.className='cf';
+    c.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};width:${6+Math.random()*7}px;height:${6+Math.random()*7}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.4}s;`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+/* ── EASTER EGG ── */
+const eeMsg = document.getElementById('eeMsg');
+let logoTaps = 0;
+document.querySelector('.nav-logo').addEventListener('click',()=>{
+  logoTaps++;
+  if(logoTaps>=3){
+    logoTaps=0;
+    eeMsg.style.display='block';
+    eeMsg.textContent='🦀 Les crabes d\u0027Arcachon te saluent !';
+    setTimeout(()=>eeMsg.style.display='none',2500);
+  }
+});
+
+updateScoreboard();
+</script>
+</body>
+</html>
